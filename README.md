@@ -6,6 +6,32 @@
 
 ---
 
+## 解决的具体需求
+
+1. **让 Gemini 讲“人话”做总控，让 Codex 做重型执行，但不想变成黑盒**
+   - Antigravity（Gemini）擅长拆解复杂目标、梳理实验思路、用清晰易懂的“人话”沟通和验收；OpenAI Codex 擅长深挖代码库、编写复杂改动、长耗时训练/评测与排查 Bug。
+   - 默认通过 MCP 调用 `codex exec` 时，用户在客户端里只能看到最后一段总结，看不到 Antigravity 给 Codex 下发了什么指令、Codex 中间跑了哪些命令和改了什么代码。本项目把整个双引擎协作过程直接搬进 Antigravity 右侧辅助面板实时可视化。
+2. **让 Antigravity 无痛接入你之前在 Codex 客户端聊过的历史**
+   - 平时在 Codex Desktop / IDE 里积累了大量上下文和实验讨论，切到 Antigravity 协作时不想反复复制粘贴背景。通过只读 MCP 工具 `codex_list_sessions` / `codex_read_session`，Antigravity 可以直接按关键词检索并读取服务器 `~/.codex` 下的全部历史会话。
+3. **习惯在本地桌面客户端看远程服务器干活，且随时能回 Codex Desktop 亲手接管**
+   - 代码、GPU、Docker 和训练任务全在远程 Linux 服务器上，但更习惯在本地 macOS 的 Antigravity App 和 Codex Desktop 图形客户端里查看进度与 Diff。
+   - Codex Desktop 默认隐藏 `codex exec` 生成的批处理会话；本项目提供安全可撤回的**一键推送按钮**，按 `session_id` 只把你关心的那几条协作会话推到 Codex Desktop 侧边栏，既不刷屏又能随时接手继续聊。
+
+---
+
+## 面向的人群与适用环境
+
+如果你符合下面这套典型工作流，这个项目就是为你准备的：
+
+- **双客户端重度用户**：本机（如 macOS）同时安装了 **Antigravity App（Gemini 客户端）** 和 **Codex Desktop / IDE**，更喜欢在图形客户端里直观浏览对话、命令输出和文件 Diff，而不是纯靠终端翻日志。
+- **喜欢双引擎分工**：喜欢和 Gemini（Antigravity）用“人话”讨论方向、规划阶段、看验收报告，同时把重型编码、重构、训练/评测脚本执行委托给 Codex。
+- **远程 Linux 服务器开发/科研**：核心代码仓库、算力卡、容器和长耗时任务运行在远程 Linux 服务器上（如 GPU 训练机 / 云开发机）。
+- **基础网络与环境满足**：
+  - 本机支持 **SSH 访问远程服务器**（允许 TCP 端口转发，便于 Antigravity App 的 `Connect over SSH` 与 Codex Desktop 远程连接）；
+  - 远程服务器能够**直连 OpenAI Codex（已安装并登录 `codex` CLI）与 Google Antigravity（服务端 / `agy` CLI）**。
+
+---
+
 ## 核心特性
 
 - **7 合 1 零依赖 MCP Server（`mcp/codex-mcp-server.py`）**
