@@ -1,0 +1,6 @@
+{
+  "name": "codex-monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Antigravity Sidecar for viewing live & historical Codex conversations and promoting exec threads to Codex Desktop"
+}

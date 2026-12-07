@@ -1,0 +1,21 @@
+{
+  "display_name": "Codex 对话监视器",
+  "description": "查看 Antigravity 与 Codex 的实时/历史协作任务（/tmp/codex-mcp-jobs）以及本地全部 ~/.codex 历史对话，支持搜索、自动刷新与按需推送到 Codex Desktop。",
+  "command": "node",
+  "args": ["server.mjs"],
+  "restart_policy": "on-failure",
+  "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  },
+  "ui_config": {
+    "display_name": "Codex 对话监视器",
+    "views": [
+      {
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "path": "/",
+        "title": "Codex 对话"
+      }
+    ]
+  }
+}
