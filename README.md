@@ -6,6 +6,9 @@
 
 Orchestrate **OpenAI Codex CLI** from **Antigravity (macOS App / SSH / CLI)** with full visibility into every prompt, shell command, and file diff—let Antigravity seamlessly read all your existing `~/.codex` history, and push any completed collaboration session into your Codex Desktop sidebar whenever you want to take over by hand.
 
+![Native Antigravity Sidecar Preview](docs/screenshots/agy-sidecar-hero.png)
+*Runs natively inside Antigravity's right-hand Aux Pane as a built-in Sidecar plugin—no separate web server or extra browser tab required.*
+
 ---
 
 ## Why This Exists

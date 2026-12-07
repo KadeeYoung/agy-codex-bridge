@@ -6,6 +6,9 @@
 
 让你在 **Antigravity（macOS App / SSH / CLI）** 中以总控身份编排 **OpenAI Codex CLI** 时，既能**透明围观每一轮指令、命令与 Diff**，也能让 Antigravity **零摩擦直读本地全部 `~/.codex` 历史对话**，并在需要时把任意协作会话**一键推送到 Codex Desktop 侧边栏**亲自接管。
 
+![Antigravity 原生右侧 Sidecar 面板实机效果](docs/screenshots/agy-sidecar-hero.png)
+*作为 Antigravity 原生 Sidecar 插件直接嵌在客户端右侧辅助面板中（与内置 `Swarm` 并列），无需另起独立 Web 服务或额外打开浏览器标签页。*
+
 ---
 
 ## 解决的具体需求
